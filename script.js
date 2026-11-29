@@ -958,7 +958,7 @@ function showResults() {
         resultsDiv.appendChild(shareButton);
 
         console.log("PREDSEDNIČKI REZULTATI PRIKAZANI");
-
+createResultNavigation();
         return;
     }
 
@@ -1243,35 +1243,22 @@ const resultPages = [
 function createResultNavigation() {
 
     // PREDSEDNIČKI IZBORI
-    // Prikazujemo samo dugme za ponavljanje testa
-
     if (currentElection === "presidential") {
 
-        const screen =
-            document.getElementById("result-screen");
+        // Uklanjamo sva prethodno napravljena navigaciona dugmad
+        document.querySelectorAll(".result-navigation").forEach(function(nav) {
+            nav.remove();
+        });
 
-        if (!screen) return;
+        const resultScreen = document.getElementById("result-screen");
 
-        let navigation =
-            screen.querySelector(".result-navigation");
+        if (!resultScreen) return;
 
-        if (!navigation) {
+        // Pravljenje navigacije samo za ponavljanje testa
+        const navigation = document.createElement("div");
+        navigation.className = "result-navigation";
 
-            navigation =
-                document.createElement("div");
-
-            navigation.className =
-                "result-navigation";
-
-            screen.appendChild(navigation);
-
-        }
-
-        navigation.innerHTML = "";
-
-        const restartButton =
-            document.createElement("button");
-
+        const restartButton = document.createElement("button");
         restartButton.textContent = "Ponovi test";
 
         restartButton.onclick = function() {
@@ -1279,46 +1266,33 @@ function createResultNavigation() {
         };
 
         navigation.appendChild(restartButton);
+        resultScreen.appendChild(navigation);
 
         return;
     }
 
 
-    // POSTOJEĆA NAVIGACIJA ZA PARLAMENTARNE IZBORE
-
+    // PARLAMENTARNI IZBORI – postojeća navigacija
     resultPages.forEach(function(page) {
 
-        const screen =
-            document.getElementById(page.id);
-
+        const screen = document.getElementById(page.id);
         if (!screen) return;
 
-        let navigation =
-            screen.querySelector(".result-navigation");
+        let navigation = screen.querySelector(".result-navigation");
 
         if (!navigation) {
-
-            navigation =
-                document.createElement("div");
-
-            navigation.className =
-                "result-navigation";
-
+            navigation = document.createElement("div");
+            navigation.className = "result-navigation";
             screen.appendChild(navigation);
-
         }
 
         navigation.innerHTML = "";
 
         resultPages.forEach(function(otherPage) {
 
-            if (otherPage.id === page.id) {
-                return;
-            }
+            if (otherPage.id === page.id) return;
 
-            const button =
-                document.createElement("button");
-
+            const button = document.createElement("button");
             button.textContent = otherPage.title;
 
             button.onclick = function() {
@@ -1326,12 +1300,9 @@ function createResultNavigation() {
             };
 
             navigation.appendChild(button);
-
         });
 
-        const restartButton =
-            document.createElement("button");
-
+        const restartButton = document.createElement("button");
         restartButton.textContent = "Ponovi test";
 
         restartButton.onclick = function() {
@@ -1339,11 +1310,8 @@ function createResultNavigation() {
         };
 
         navigation.appendChild(restartButton);
-
     });
-
 }
-
 
 function openResultPage(pageId) {
 

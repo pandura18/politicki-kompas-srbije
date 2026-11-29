@@ -827,158 +827,100 @@ function calculateWeightedScore(party) {
 function showResults() {
 
     console.log("PRIKAZ REZULTATA");
-    console.log("PRIPREMA REZULTATA");
-
-
-    // =============================================
-    // IZRAČUNAVANJE REZULTATA
-    // =============================================
 
     const results = [];
 
+    // IZRAČUNAVANJE REZULTATA
 
-parties.forEach(function(party) {
+    parties.forEach(function(party) {
 
-    results.push({
+        results.push({
 
-        name: party.name,
+            name: party.name,
 
-        score:
-            currentElection === "presidential"
-                ? calculateScore(party)
-                : calculateWeightedScore(party)
+            score:
+                currentElection === "presidential"
+                    ? calculateScore(party)
+                    : calculateWeightedScore(party)
+
+        });
 
     });
 
-});
 
-
-    // =============================================
     // SORTIRANJE
-    // =============================================
 
     results.sort(function(a, b) {
-
         return b.score - a.score;
-
     });
 
 
-    console.log(
-        "IZRAČUNATI REZULTATI:",
-        results
-    );
+    console.log("IZRAČUNATI REZULTATI:", results);
 
 
-    // =============================================
-    // PRIKAZ EKRANA REZULTATA
-    // =============================================
+    // PRIKAZ EKRANA
 
     showScreen(resultScreen);
 
 
-    // =============================================
-    // PORUKA ZA IZBORE 2023
-    // =============================================
+    // PORUKE ZA IZBORE 2023
 
     const messages =
-        document.getElementById(
-            "election-messages"
-        );
-
+        document.getElementById("election-messages");
 
     if (messages) {
 
-        if (
-            currentElection ===
-            "2023-coalitions"
-        ) {
-
-            messages.classList.remove(
-                "hidden"
-            );
-
+        if (currentElection === "2023-coalitions") {
+            messages.classList.remove("hidden");
         } else {
-
-            messages.classList.add(
-                "hidden"
-            );
-
+            messages.classList.add("hidden");
         }
 
     }
 
 
-    // =============================================
     // PROGRESS BAR
-    // =============================================
 
     if (progressBar) {
-
-        progressBar.style.width =
-            "100%";
-
+        progressBar.style.width = "100%";
     }
 
 
-    // =============================================
-    // ČIŠĆENJE PRETHODNIH REZULTATA
-    // =============================================
+    // ČIŠĆENJE REZULTATA
 
     resultsDiv.innerHTML = "";
 
 
+ // =============================================
+    // POSEBAN PRIKAZ PREDSEDNIČKIH IZBORA
     // =============================================
-    // PRIKAZ REZULTATA STRANAKA
-    // =============================================
 
-    results.forEach(
-        function(result, index) {
+    if (currentElection === "presidential") {
 
-            const div =
-                document.createElement(
-                    "div"
-                );
+        results.forEach(function(result, index) {
 
+            const div = document.createElement("div");
 
-            div.className =
-                "result-card";
-
+            div.className = "result-card";
 
             let recommendation = "";
 
-
             if (result.score > 70) {
 
-                div.classList.add(
-                    "recommended"
-                );
-
-                recommendation =
-                    "Veoma velika podudarnost";
-
+                div.classList.add("recommended");
+                recommendation = "Veoma velika podudarnost";
 
             } else if (result.score >= 50) {
 
-                div.classList.add(
-                    "moderate"
-                );
-
-                recommendation =
-                    "Dobra podudarnost";
-
+                div.classList.add("moderate");
+                recommendation = "Dobra podudarnost";
 
             } else {
 
-                div.classList.add(
-                    "not-recommended"
-                );
-
-                recommendation =
-                    "Manja podudarnost";
+                div.classList.add("not-recommended");
+                recommendation = "Manja podudarnost";
 
             }
-
 
             div.innerHTML =
 
@@ -988,8 +930,7 @@ parties.forEach(function(party) {
                 result.name +
                 "</h3>" +
 
-                "<p>" +
-                "Podudarnost: " +
+                "<p>Podudarnost: " +
                 result.score.toFixed(2) +
                 "%" +
                 "</p>" +
@@ -998,13 +939,80 @@ parties.forEach(function(party) {
                 recommendation +
                 "</p>";
 
+            resultsDiv.appendChild(div);
 
-            resultsDiv.appendChild(
-                div
-            );
+        });
+
+        // DUGME ZA DELJENJE
+
+        const shareButton = document.createElement("button");
+
+        shareButton.textContent = "Podeli rezultat";
+
+        shareButton.className = "share-result-button";
+
+        shareButton.onclick = function() {
+            shareResults(results);
+        };
+
+        resultsDiv.appendChild(shareButton);
+
+        console.log("PREDSEDNIČKI REZULTATI PRIKAZANI");
+
+        return;
+    }
+
+
+    // =============================================
+    // POSTOJEĆI PRIKAZ PARLAMENTARNIH IZBORA
+    // =============================================
+
+    results.forEach(function(result, index) {
+
+        const div = document.createElement("div");
+
+        div.className = "result-card";
+
+        let recommendation = "";
+
+        if (result.score > 70) {
+
+            div.classList.add("recommended");
+            recommendation = "Veoma velika podudarnost";
+
+        } else if (result.score >= 50) {
+
+            div.classList.add("moderate");
+            recommendation = "Dobra podudarnost";
+
+        } else {
+
+            div.classList.add("not-recommended");
+            recommendation = "Manja podudarnost";
 
         }
-    );
+
+        div.innerHTML =
+
+            "<h3>" +
+            (index + 1) +
+            ". " +
+            result.name +
+            "</h3>" +
+
+            "<p>" +
+            "Podudarnost: " +
+            result.score.toFixed(2) +
+            "%" +
+            "</p>" +
+
+            "<p class=\"recommendation\">" +
+            recommendation +
+            "</p>";
+
+        resultsDiv.appendChild(div);
+
+    });
 
 
     console.log(
@@ -1013,51 +1021,29 @@ parties.forEach(function(party) {
     );
 
 
-    // =============================================
     // NAVIGACIJA
-    // =============================================
 
     createResultNavigation();
 
 
-    // =============================================
     // DUGME ZA DELJENJE
-    // =============================================
 
-    const shareButton =
-        document.createElement(
-            "button"
-        );
+    const shareButton = document.createElement("button");
 
+    shareButton.textContent = "Podeli rezultat";
 
-    shareButton.textContent =
-        "Podeli rezultat";
+    shareButton.className = "share-result-button";
 
+    shareButton.onclick = function() {
+        shareResults(results);
+    };
 
-    shareButton.className =
-        "share-result-button";
+    resultsDiv.appendChild(shareButton);
 
 
-    shareButton.onclick =
-        function() {
+    // GOOGLE SHEETS
 
-            shareResults(results);
-
-        };
-
-
-    resultsDiv.appendChild(
-        shareButton
-    );
-
-
-    // =============================================
-    // SLANJE U GOOGLE SHEETS
-    // =============================================
-
-    sendResultsToGoogleSheet(
-        results
-    );
+    sendResultsToGoogleSheet(results);
 
 }
 

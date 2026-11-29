@@ -171,7 +171,28 @@ if (elections2026) {
     };
 
 }
+// ============================================================
+// PREDSEDNIČKI IZBORI
+// ============================================================
 
+const electionsPresidential =
+    document.getElementById("elections-presidential");
+
+if (electionsPresidential) {
+
+    electionsPresidential.onclick = function() {
+
+        console.log("IZBOR: PREDSEDNIČKI IZBORI");
+
+        currentElection = "presidential";
+
+        parties = presidentialCandidates;
+
+        startTest();
+
+    };
+
+}
 
 // ============================================================
 // POKRETANJE TESTA

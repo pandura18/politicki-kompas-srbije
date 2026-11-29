@@ -1242,107 +1242,105 @@ const resultPages = [
 
 function createResultNavigation() {
 
-    resultPages.forEach(
-        function(page) {
+    // PREDSEDNIČKI IZBORI
+    // Prikazujemo samo dugme za ponavljanje testa
 
-            const screen =
-                document.getElementById(
-                    page.id
-                );
+    if (currentElection === "presidential") {
 
+        const screen =
+            document.getElementById("result-screen");
 
-            if (!screen) return;
+        if (!screen) return;
 
+        let navigation =
+            screen.querySelector(".result-navigation");
 
-            let navigation =
-                screen.querySelector(
-                    ".result-navigation"
-                );
+        if (!navigation) {
 
+            navigation =
+                document.createElement("div");
 
-            if (!navigation) {
+            navigation.className =
+                "result-navigation";
 
-                navigation =
-                    document.createElement(
-                        "div"
-                    );
-
-                navigation.className =
-                    "result-navigation";
-
-                screen.appendChild(
-                    navigation
-                );
-
-            }
-
-
-            navigation.innerHTML = "";
-
-
-            resultPages.forEach(
-                function(otherPage) {
-
-                    if (
-                        otherPage.id ===
-                        page.id
-                    ) {
-                        return;
-                    }
-
-
-                    const button =
-                        document.createElement(
-                            "button"
-                        );
-
-
-                    button.textContent =
-                        otherPage.title;
-
-
-                    button.onclick =
-                        function() {
-
-                            openResultPage(
-                                otherPage.id
-                            );
-
-                        };
-
-
-                    navigation.appendChild(
-                        button
-                    );
-
-                }
-            );
-
-
-            const restartButton =
-                document.createElement(
-                    "button"
-                );
-
-
-            restartButton.textContent =
-                "Ponovi test";
-
-
-            restartButton.onclick =
-                function() {
-
-                    restartTest();
-
-                };
-
-
-            navigation.appendChild(
-                restartButton
-            );
+            screen.appendChild(navigation);
 
         }
-    );
+
+        navigation.innerHTML = "";
+
+        const restartButton =
+            document.createElement("button");
+
+        restartButton.textContent = "Ponovi test";
+
+        restartButton.onclick = function() {
+            restartTest();
+        };
+
+        navigation.appendChild(restartButton);
+
+        return;
+    }
+
+
+    // POSTOJEĆA NAVIGACIJA ZA PARLAMENTARNE IZBORE
+
+    resultPages.forEach(function(page) {
+
+        const screen =
+            document.getElementById(page.id);
+
+        if (!screen) return;
+
+        let navigation =
+            screen.querySelector(".result-navigation");
+
+        if (!navigation) {
+
+            navigation =
+                document.createElement("div");
+
+            navigation.className =
+                "result-navigation";
+
+            screen.appendChild(navigation);
+
+        }
+
+        navigation.innerHTML = "";
+
+        resultPages.forEach(function(otherPage) {
+
+            if (otherPage.id === page.id) {
+                return;
+            }
+
+            const button =
+                document.createElement("button");
+
+            button.textContent = otherPage.title;
+
+            button.onclick = function() {
+                openResultPage(otherPage.id);
+            };
+
+            navigation.appendChild(button);
+
+        });
+
+        const restartButton =
+            document.createElement("button");
+
+        restartButton.textContent = "Ponovi test";
+
+        restartButton.onclick = function() {
+            restartTest();
+        };
+
+        navigation.appendChild(restartButton);
+
+    });
 
 }
 

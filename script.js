@@ -344,7 +344,13 @@ function showQuestion() {
 // ============================================================
 
 function showPriorityScreen() {
+    if (currentElection === "presidential") {
 
+        showResults();
+
+        return;
+
+    }
     var votingChoice =
         document.getElementById("voting-choice");
 

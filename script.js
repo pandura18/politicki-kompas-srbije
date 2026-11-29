@@ -830,18 +830,20 @@ function showResults() {
     const results = [];
 
 
-    parties.forEach(function(party) {
+parties.forEach(function(party) {
 
-        results.push({
+    results.push({
 
-            name: party.name,
+        name: party.name,
 
-            score:
-                calculateWeightedScore(party)
-
-        });
+        score:
+            currentElection === "presidential"
+                ? calculateScore(party)
+                : calculateWeightedScore(party)
 
     });
+
+});
 
 
     // =============================================

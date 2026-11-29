@@ -958,6 +958,7 @@ function showResults() {
         resultsDiv.appendChild(shareButton);
 
         console.log("PREDSEDNIČKI REZULTATI PRIKAZANI");
+        sendResultsToGoogleSheet(results);
 createResultNavigation();
         return;
     }

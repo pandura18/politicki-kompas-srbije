@@ -14,7 +14,7 @@ let currentQuestion = 0;
 let activeQuestions = [];
 let userAnswers = [];
 let testLength = 0;
-
+let questionPool = questions;
 let currentElection = null;
 let parties = [];
 
@@ -203,66 +203,39 @@ function startTest() {
     console.log("POKREĆEM TEST");
 
     currentQuestion = 0;
-
     userAnswers = [];
-
     activeQuestions = [];
 
-    if (!Array.isArray(questions)) {
+    // Odabir odgovarajućeg niza pitanja
+    if (currentElection === "presidential") {
+        questionPool = presidentialQuestions;
+    } else {
+        questionPool = questions;
+    }
 
-        console.error(
-            "Greška: questions nije niz."
-        );
-
-        alert(
-            "Greška pri učitavanju pitanja."
-        );
-
+    if (!Array.isArray(questionPool)) {
+        console.error("Greška: pitanja nisu niz.");
+        alert("Greška pri učitavanju pitanja.");
         return;
     }
 
-
-    for (
-        let i = 0;
-        i < questions.length;
-        i++
-    ) {
-
+    for (let i = 0; i < questionPool.length; i++) {
         activeQuestions.push(i);
-
     }
 
+    testLength = activeQuestions.length;
 
-    testLength =
-        activeQuestions.length;
-
-
-    console.log(
-        "Broj pitanja:",
-        testLength
-    );
-
+    console.log("Broj pitanja:", testLength);
 
     if (!parties || parties.length === 0) {
-
-        console.error(
-            "Greška: nije učitana lista stranaka."
-        );
-
-        alert(
-            "Greška pri učitavanju političkih opcija."
-        );
-
+        console.error("Greška: nije učitana lista političkih opcija.");
+        alert("Greška pri učitavanju političkih opcija.");
         return;
     }
 
-
     showScreen(quizScreen);
-
     showQuestion();
-
 }
-
 
 // ============================================================
 // PRIKAZ PITANJA
@@ -282,8 +255,7 @@ function showQuestion() {
         activeQuestions[currentQuestion];
 
 
-    questionText.textContent =
-        questions[originalQuestion];
+    questionText.textContent = questionPool[originalQuestion];
 
 
     progressText.textContent =

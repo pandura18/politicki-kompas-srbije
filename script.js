@@ -178,20 +178,21 @@ if (elections2026) {
 const electionsPresidential =
     document.getElementById("elections-presidential");
 
-if (electionsPresidential) {
+console.log("Predsedničko dugme:", electionsPresidential);
+console.log("Predsednički kandidati:", presidentialCandidates);
 
+if (electionsPresidential) {
     electionsPresidential.onclick = function() {
 
-        console.log("IZBOR: PREDSEDNIČKI IZBORI");
+        console.log("KLIK NA PREDSEDNIČKE IZBORE");
 
         currentElection = "presidential";
-
         parties = presidentialCandidates;
 
+        console.log("Broj kandidata:", parties.length);
+
         startTest();
-
     };
-
 }
 
 // ============================================================

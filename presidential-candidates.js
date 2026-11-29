@@ -1,0 +1,31 @@
+const presidentialCandidates = [
+
+    {
+        name: "Radomir Saičić",
+        answers: [
+            2, 3, 5, 4, 4, 5, 4, 4, 4, 3, 4, 5, 4, 3, 4
+        ]
+    },
+
+    {
+        name: "Bogoljub Karić",
+        answers: [
+            4, 4, 4, 3, 3, 5, 4, 5, 4, 4, 5, 4, 5, 5, 5
+        ]
+    },
+
+    {
+        name: "Branimir Nestorović",
+        answers: [
+            5, 5, 2, 1, 4, 3, 3, 1, 1, 1, 5, 2, 5, 2, 3
+        ]
+    },
+
+    {
+        name: "Branko Pavlović",
+        answers: [
+            4, 4, 3, 2, 5, 4, 3, 1, 1, 1, 4, 3, 3, 1, 2
+        ]
+    },
+
+];

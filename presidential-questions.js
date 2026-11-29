@@ -1,6 +1,6 @@
 const presidentialQuestions = [
 
-„Predsednik Srbije trebalo bi da ima značajniju političku ulogu od one koju mu formalno daje Ustav, kako bi mogao aktivno da usmerava državnu politiku“,
+„Predsednik Srbij trebalo bi da ima značajniju političku ulogu od one koju mu formalno daje Ustav, kako bi mogao aktivno da usmerava državnu politiku“,
 „Predsednik bi trebalo češće da koristi javne nastupe kako bi vršio pritisak na političke aktere da sprovedu određene politike“,
 „Predsednik bi trebalo da bude politički neutralniji i da predstavlja sve građane, čak i ako je izabran uz podršku jedne političke stranke“,
 „Predsednik bi trebalo da se jasno distancira od političke stranke koja ga je podržala nakon stupanja na funkciju“,

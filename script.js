@@ -477,6 +477,12 @@ if (prioritiesContainer) {
     return;
 
 }
+    var prioritiesContainer =
+    document.getElementById("priorities-container");
+
+if (prioritiesContainer) {
+    prioritiesContainer.style.display = "";
+}
     var votingChoice =
         document.getElementById("voting-choice");
 

@@ -349,7 +349,36 @@ if (currentElection === "presidential") {
 
     var votingChoice =
         document.getElementById("voting-choice");
+// =====================================================
+// SAKRIVANJE IDEOLOŠKIH PRIORITETA
+// =====================================================
 
+[
+    "priority-economic",
+    "priority-social",
+    "priority-foreign",
+    "priority-global"
+].forEach(function(id) {
+
+    var slider =
+        document.getElementById(id);
+
+    if (slider) {
+
+        slider.style.display = "none";
+
+        var label =
+            document.querySelector(
+                'label[for="' + id + '"]'
+            );
+
+        if (label) {
+            label.style.display = "none";
+        }
+
+    }
+
+});
     if (votingChoice) {
 
         votingChoice.innerHTML = "";

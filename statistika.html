@@ -218,7 +218,9 @@ function loadStatistics() {
             prikaziPlaniraniGlas(
                 data.planiraniGlas
             );
-
+            prikaziPredsednickiPlaniraniGlas(
+                data.predsednickiPlaniraniGlas
+            );
             prikaziStranke(
                 data.stranke
             );
@@ -508,7 +510,71 @@ function prikaziPlaniraniGlas(planiraniGlas) {
     container.innerHTML = html;
 
 }
+/* ============================================= */
+/* PREDSEDNIČKI PLANIRANI GLAS */
+/* ============================================= */
 
+function prikaziPredsednickiPlaniraniGlas(planiraniGlas) {
+
+    var container =
+        document.getElementById(
+            "statistics-planned-vote"
+        );
+
+    if (!container) return;
+
+    var html =
+        "<h3>Planirani glas na predsedničkim izborima</h3>";
+
+    if (
+        !planiraniGlas ||
+        planiraniGlas.length === 0
+    ) {
+
+        container.innerHTML +=
+            html +
+            "<p>Nema podataka o planiranom glasu na predsedničkim izborima.</p>";
+
+        return;
+
+    }
+
+    html +=
+        "<table class='statistics-table'>" +
+        "<thead>" +
+        "<tr>" +
+        "<th>Predsednički kandidat / opcija</th>" +
+        "<th>Broj odgovora</th>" +
+        "<th>Procenat</th>" +
+        "</tr>" +
+        "</thead>" +
+        "<tbody>";
+
+    planiraniGlas.forEach(function(item) {
+
+        html +=
+            "<tr>" +
+            "<td>" +
+            (item.opcija || "-") +
+            "</td>" +
+            "<td>" +
+            (item.broj || 0) +
+            "</td>" +
+            "<td>" +
+            formatNumber(item.procenat) +
+            " %" +
+            "</td>" +
+            "</tr>";
+
+    });
+
+    html +=
+        "</tbody>" +
+        "</table>";
+
+    container.innerHTML += html;
+
+}
 
 /* ============================================= */
 /* POLITIČKE OPCIJE */

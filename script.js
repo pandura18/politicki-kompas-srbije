@@ -81,7 +81,8 @@ const answersButtons =
 const backBtn =
     document.getElementById("back-btn");
 
-
+const presidentialRatingsScreen = document.getElementById("presidential-ratings-screen");
+const presidentialRatingsBtn = document.getElementById("presidential-ratings-btn");
 
 // ============================================================
 // POMOĆNE FUNKCIJE

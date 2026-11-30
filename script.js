@@ -345,13 +345,104 @@ function showQuestion() {
 // ============================================================
 
 function showPriorityScreen() {
-    if (currentElection === "presidential") {
+if (currentElection === "presidential") {
 
-        showResults();
+    var votingChoice =
+        document.getElementById("voting-choice");
 
-        return;
+    if (votingChoice) {
 
+        votingChoice.innerHTML = "";
+
+        var voteTitle =
+            document.createElement("h3");
+
+        voteTitle.textContent =
+            "Za koga planirate da glasate na predstojećim predsedničkim izborima?";
+
+        votingChoice.appendChild(voteTitle);
+
+
+        // ==========================================
+        // PREDSEDNIČKI KANDIDATI
+        // ==========================================
+
+        presidentialCandidates.forEach(function(candidate) {
+
+            var label =
+                document.createElement("label");
+
+            label.style.display = "block";
+            label.style.marginBottom = "8px";
+
+            var radio =
+                document.createElement("input");
+
+            radio.type = "radio";
+            radio.name = "planned-vote";
+            radio.value = candidate.name;
+
+            radio.onchange = function() {
+
+                plannedVote = this.value;
+
+            };
+
+            label.appendChild(radio);
+
+            label.appendChild(
+                document.createTextNode(
+                    " " + candidate.name
+                )
+            );
+
+            votingChoice.appendChild(label);
+
+        });
+
+
+        // ==========================================
+        // BOJKOT
+        // ==========================================
+
+        var boycottLabel =
+            document.createElement("label");
+
+        boycottLabel.style.display = "block";
+        boycottLabel.style.marginBottom = "8px";
+
+        var boycottRadio =
+            document.createElement("input");
+
+        boycottRadio.type = "radio";
+        boycottRadio.name = "planned-vote";
+        boycottRadio.value = "Bojkot izbora";
+
+        boycottRadio.onchange = function() {
+
+            plannedVote = this.value;
+
+        };
+
+        boycottLabel.appendChild(boycottRadio);
+
+        boycottLabel.appendChild(
+            document.createTextNode(
+                " Bojkot izbora"
+            )
+        );
+
+        votingChoice.appendChild(boycottLabel);
+
+
+        
     }
+
+    showScreen(priorityScreen);
+
+    return;
+
+}
     var votingChoice =
         document.getElementById("voting-choice");
 
@@ -578,7 +669,23 @@ console.log("STIGAO DO DRUGOG PITANJA");
 if (priorityNext) {
 
     priorityNext.onclick = function() {
+if (currentElection === "presidential") {
 
+    if (!plannedVote) {
+
+        alert(
+            "Molimo izaberite za koga planirate da glasate."
+        );
+
+        return;
+
+    }
+
+    showResults();
+
+    return;
+
+}
         if (
             currentElection === "2026" &&
             !plannedVote

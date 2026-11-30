@@ -1800,3 +1800,93 @@ console.log(
 console.log(
     "SCRIPT.JS USPEŠNO ZAVRŠIO UČITAVANJE"
 );
+function showPresidentialRatings() {
+
+    const container = document.getElementById(
+        "presidential-ratings-table"
+    );
+
+    if (!container) return;
+
+    let html = `
+        <div style="overflow-x: auto;">
+        <table class="ratings-table">
+            <thead>
+                <tr>
+                    <th>Br.</th>
+                    <th>Pitanje</th>
+    `;
+
+    presidentialCandidates.forEach(function(candidate) {
+        html += `<th>${candidate.name}</th>`;
+    });
+
+    html += `
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    presidentialQuestions.forEach(function(question, index) {
+
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${question}</td>
+        `;
+
+        presidentialCandidates.forEach(function(candidate) {
+
+            const rating = candidate.answers[index];
+
+            html += `
+                <td>
+                    ${rating !== undefined ? rating : "-"}
+                </td>
+            `;
+        });
+
+        html += `</tr>`;
+    });
+
+    html += `
+            </tbody>
+        </table>
+        </div>
+    `;
+
+    container.innerHTML = html;
+}
+const presidentialRatingsButton =
+    document.getElementById("presidential-ratings-btn");
+
+const presidentialRatingsBackButton =
+    document.getElementById("back-start-from-presidential-ratings-btn");
+
+
+if (presidentialRatingsButton) {
+
+    presidentialRatingsButton.addEventListener("click", function() {
+
+        showScreen(
+            document.getElementById("presidential-ratings-screen")
+        );
+
+        showPresidentialRatings();
+
+    });
+
+}
+
+
+if (presidentialRatingsBackButton) {
+
+    presidentialRatingsBackButton.addEventListener("click", function() {
+
+        showScreen(
+            document.getElementById("start-screen")
+        );
+
+    });
+
+}

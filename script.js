@@ -346,7 +346,12 @@ function showQuestion() {
 
 function showPriorityScreen() {
 if (currentElection === "presidential") {
+var prioritiesContainer =
+    document.getElementById("priorities-container");
 
+if (prioritiesContainer) {
+    prioritiesContainer.style.display = "none";
+}
     var votingChoice =
         document.getElementById("voting-choice");
 // =====================================================

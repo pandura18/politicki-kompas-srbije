@@ -2061,6 +2061,12 @@ if (presidentialGraphButton) {
             document.getElementById("presidential-graph-screen")
         );
 
+        if (typeof drawPresidentialCharts === "function") {
+            drawPresidentialCharts();
+        } else {
+            console.error("Funkcija drawPresidentialCharts nije pronađena!");
+        }
+
     });
 
 }

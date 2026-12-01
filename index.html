@@ -468,6 +468,58 @@ Prikaži rezultate
     </button>
 
 </section>
+    <section id="presidential-graph-screen" class="card hidden">
+
+    <h2>Grafički prikaz predsedničkih izbora</h2>
+
+    <p>
+        Poređenje tvojih stavova sa stavovima predsedničkih kandidata
+        u četiri oblasti.
+    </p>
+
+    <div class="presidential-horizontal-graph">
+        <h3>1. Ovlašćenja predsednika</h3>
+        <div class="presidential-axis-labels">
+            <span>Manja ovlašćenja</span>
+            <span>Veća ovlašćenja</span>
+        </div>
+        <canvas id="presidential-powers-chart"></canvas>
+    </div>
+
+    <div class="presidential-horizontal-graph">
+        <h3>2. Diplomatija</h3>
+        <div class="presidential-axis-labels">
+            <span>Zapad / globalizam</span>
+            <span>Rusija / nacionalizam</span>
+        </div>
+        <canvas id="presidential-diplomacy-chart"></canvas>
+    </div>
+
+    <div class="presidential-horizontal-graph">
+        <h3>3. Društvene vrednosti</h3>
+        <div class="presidential-axis-labels">
+            <span>Progresivno</span>
+            <span>Tradicionalno</span>
+        </div>
+        <canvas id="presidential-social-chart"></canvas>
+    </div>
+
+    <div class="presidential-horizontal-graph">
+        <h3>4. Ekonomija</h3>
+        <div class="presidential-axis-labels">
+            <span>Socijalizam</span>
+            <span>Kapitalizam</span>
+        </div>
+        <canvas id="presidential-economic-chart"></canvas>
+    </div>
+
+    <div id="presidential-graph-legend"></div>
+
+    <button id="back-from-presidential-graph-btn">
+        Nazad
+    </button>
+
+</section>
 <section id="scale-screen" class="card hidden">
 
 <h2>

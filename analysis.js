@@ -1712,8 +1712,8 @@ function drawPresidentialCharts() {
         },
         {
             canvas: "presidential-diplomacy-chart",
-            left: "Zapad / globalizam",
-            right: "Rusija / nacionalizam",
+            left: "Prozapadno",
+            right: "Proruski",
             questions: [
                 { index: 8, side: "left" },
                 { index: 9, side: "left" },
@@ -1741,9 +1741,15 @@ function drawPresidentialCharts() {
     ];
 
     const colors = [
-        "#e53935", "#1e88e5", "#43a047",
-        "#8e24aa", "#fb8c00", "#00897b",
-        "#6d4c41", "#3949ab", "#d81b60",
+        "#e53935",
+        "#1e88e5",
+        "#43a047",
+        "#8e24aa",
+        "#fb8c00",
+        "#00897b",
+        "#6d4c41",
+        "#3949ab",
+        "#d81b60",
         "#546e7a"
     ];
 
@@ -1754,16 +1760,16 @@ function drawPresidentialCharts() {
 
         questions.forEach(function(q) {
 
-            const answer = answers[q.index];
+            const answer = Number(answers[q.index]);
 
-            if (typeof answer !== "number" || answer < 1 || answer > 5) {
+            if (!Number.isFinite(answer) || answer < 1 || answer > 5) {
                 return;
             }
 
-            let value = ((answer - 1) / 4) * 100;
+            let value = ((answer - 1) / 4) * 20 - 10;
 
             if (q.side === "left") {
-                value = 100 - value;
+                value = -value;
             }
 
             total += value;
@@ -1774,153 +1780,209 @@ function drawPresidentialCharts() {
         return count ? total / count : null;
     }
 
-    const participants = [
-        {
-            name: "Tvoj rezultat",
-            answers: userAnswers,
-            color: "#000000"
-        },
-        ...presidentialCandidates.map(function(candidate, index) {
+    const participants = presidentialCandidates.map(
+        function(candidate, index) {
             return {
                 name: candidate.name,
                 answers: candidate.answers,
-                color: colors[index % colors.length]
+                color: candidate.color || colors[index % colors.length]
             };
-        })
-    ];
+        }
+    );
 
     categories.forEach(function(category) {
 
         const canvas = document.getElementById(category.canvas);
         if (!canvas) return;
 
-        const width = Math.max(
-            300,
-            canvas.parentElement.clientWidth - 30
-        );
-
-        const height = 90;
-
-        canvas.width = width * window.devicePixelRatio;
-        canvas.height = height * window.devicePixelRatio;
-        canvas.style.width = "100%";
-        canvas.style.height = height + "px";
-
         const ctx = canvas.getContext("2d");
-        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        if (!ctx) return;
+
+        const width = 800;
+        const height = 150;
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const x1 = 100;
+        const x2 = 700;
+        const y = 65;
+
+        function X(value) {
+            return x1 + ((value + 10) / 20) * (x2 - x1);
+        }
 
         ctx.clearRect(0, 0, width, height);
 
-        const startX = 12;
-        const endX = width - 12;
-        const lineY = 48;
-        const graphWidth = endX - startX;
+        // HORIZONTALNA LINIJA
 
-        // Horizontalna linija
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 3;
 
         ctx.beginPath();
-        ctx.moveTo(startX, lineY);
-        ctx.lineTo(endX, lineY);
-        ctx.strokeStyle = "#999";
-        ctx.lineWidth = 2;
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
         ctx.stroke();
-// Oznake skale od -10 do +10
 
-[-10, -5, 0, 5, 10].forEach(function(value) {
+        // SREDINA
 
-    const x = startX + graphWidth * (value + 10) / 20;
+        ctx.lineWidth = 1;
 
-    ctx.beginPath();
-    ctx.moveTo(x, lineY - 6);
-    ctx.lineTo(x, lineY + 6);
-    ctx.strokeStyle = "#888";
-    ctx.lineWidth = 1;
-    ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(X(0), 45);
+        ctx.lineTo(X(0), 85);
+        ctx.stroke();
 
-    ctx.font = "11px Arial";
-    ctx.fillStyle = "#555";
-    ctx.textAlign = "center";
+        // BROJEVI SKALE
 
-    ctx.fillText(
-        value > 0 ? "+" + value : value,
-        x,
-        lineY + 25
-    );
+        ctx.font = "13px Arial";
+        ctx.fillStyle = "black";
+        ctx.textAlign = "center";
 
-});
-        // Sve tačke na istoj liniji
+        [-10, -5, 0, 5, 10].forEach(function(value) {
+            ctx.fillText(
+                value > 0 ? "+" + value : String(value),
+                X(value),
+                105
+            );
+        });
 
-        const points = [];
+        // KANDIDATI
+
+        const candidatePoints = [];
 
         participants.forEach(function(person) {
 
-            const position = calculatePosition(
+            const value = calculatePosition(
                 person.answers,
                 category.questions
             );
 
-            if (position === null) return;
+            if (value === null) return;
 
-            const x = startX + graphWidth * position / 100;
-
-            points.push({
-                x: x,
-                y: lineY,
+            const point = {
+                x: X(value),
+                y: y,
+                value: value,
                 name: person.name,
-                position: position,
                 color: person.color
-            });
+            };
+
+            candidatePoints.push(point);
 
             ctx.beginPath();
-            ctx.arc(x, lineY, 7, 0, Math.PI * 2);
-            ctx.fillStyle = person.color;
+            ctx.arc(point.x, point.y, 7, 0, Math.PI * 2);
+            ctx.fillStyle = point.color;
             ctx.fill();
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 2;
-            ctx.stroke();
 
         });
 
-        // Oznake levo i desno
+        // ISPITANIK
 
-        const labels = category;
+        const userValue = calculatePosition(
+            userAnswers,
+            category.questions
+        );
 
-        ctx.font = "12px Arial";
-        ctx.fillStyle = "#555";
+        if (userValue !== null) {
 
+            ctx.beginPath();
+            ctx.arc(X(userValue), y, 9, 0, Math.PI * 2);
+            ctx.fillStyle = "red";
+            ctx.fill();
+
+            candidatePoints.push({
+                x: X(userValue),
+                y: y,
+                value: userValue,
+                name: "VI",
+                color: "red"
+            });
+        }
+
+        // NAZIVI LEVO I DESNO
+
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "black";
         ctx.textAlign = "left";
-        ctx.fillText(labels.left, startX, 16);
+        ctx.fillText(category.left, x1 - 30, 135);
 
         ctx.textAlign = "right";
-        ctx.fillText(labels.right, endX, 16);
+        ctx.fillText(category.right, x2 + 30, 135);
 
-        // Tooltip pri prelasku mišem
+        // TOOLTIP
+
+        const tooltip = document.getElementById("chart-tooltip");
+
+        if (!tooltip) return;
 
         canvas.onmousemove = function(event) {
 
             const rect = canvas.getBoundingClientRect();
-            const mouseX = event.clientX - rect.left;
-            const mouseY = event.clientY - rect.top;
 
-            const found = points.find(function(point) {
+            const mouseX =
+                (event.clientX - rect.left) *
+                (canvas.width / rect.width);
 
-                const dx = mouseX - point.x;
-                const dy = mouseY - point.y;
+            const mouseY =
+                (event.clientY - rect.top) *
+                (canvas.height / rect.height);
 
-                return Math.sqrt(dx * dx + dy * dy) < 12;
+            const found = candidatePoints.filter(function(point) {
+
+                const distance = Math.sqrt(
+                    Math.pow(mouseX - point.x, 2) +
+                    Math.pow(mouseY - point.y, 2)
+                );
+
+                return distance <= 15;
 
             });
 
-            if (found) {
-                canvas.title =
-                    found.name + " – " +
-                    found.position.toFixed(1) + "%";
-                canvas.style.cursor = "pointer";
-            } else {
-                canvas.title = "";
+            if (found.length === 0) {
+                tooltip.style.display = "none";
                 canvas.style.cursor = "default";
+                return;
             }
 
+            tooltip.innerHTML = "";
+
+            found.forEach(function(point) {
+
+                const row = document.createElement("div");
+                row.style.display = "flex";
+                row.style.alignItems = "center";
+                row.style.gap = "7px";
+
+                const color = document.createElement("span");
+                color.style.width = "10px";
+                color.style.height = "10px";
+                color.style.borderRadius = "50%";
+                color.style.background = point.color;
+
+                const text = document.createElement("span");
+                text.textContent =
+                    point.name + " — " +
+                    (point.value > 0 ? "+" : "") +
+                    point.value.toFixed(2);
+
+                row.appendChild(color);
+                row.appendChild(text);
+                tooltip.appendChild(row);
+
+            });
+
+            tooltip.style.left = (event.clientX + 15) + "px";
+            tooltip.style.top = (event.clientY + 15) + "px";
+            tooltip.style.display = "block";
+
+            canvas.style.cursor = "pointer";
+
+        };
+
+        canvas.onmouseleave = function() {
+            tooltip.style.display = "none";
+            canvas.style.cursor = "default";
         };
 
     });

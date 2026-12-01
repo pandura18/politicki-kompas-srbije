@@ -1038,7 +1038,20 @@ function showResults() {
 
     resultsDiv.innerHTML = "";
 
+// DUGME ZA PREDSEDNIČKU DETALJNU ANALIZU
 
+const presidentialAnalysisButton =
+    document.getElementById("presidential-analysis-btn");
+
+if (presidentialAnalysisButton) {
+
+    if (currentElection === "presidential") {
+        presidentialAnalysisButton.classList.remove("hidden");
+    } else {
+        presidentialAnalysisButton.classList.add("hidden");
+    }
+
+}
  // =============================================
     // POSEBAN PRIKAZ PREDSEDNIČKIH IZBORA
     // =============================================

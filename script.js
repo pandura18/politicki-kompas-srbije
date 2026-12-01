@@ -1890,3 +1890,124 @@ if (presidentialRatingsBackButton) {
     });
 
 }
+function showPresidentialAnalysis() {
+
+    const categories = [
+        {
+            name: "Ovlašćenja predsednika",
+            start: 0,
+            end: 8,
+            element: "presidential-powers-results"
+        },
+        {
+            name: "Diplomatija",
+            start: 8,
+            end: 11,
+            element: "presidential-diplomacy-results"
+        },
+        {
+            name: "Društvene vrednosti",
+            start: 11,
+            end: 13,
+            element: "presidential-social-results"
+        },
+        {
+            name: "Ekonomija",
+            start: 13,
+            end: 15,
+            element: "presidential-economic-results"
+        }
+    ];
+
+    categories.forEach(function(category) {
+
+        const container = document.getElementById(category.element);
+        if (!container) return;
+
+        let results = presidentialCandidates.map(function(candidate) {
+
+            let total = 0;
+            let count = 0;
+
+            for (let i = category.start; i < category.end; i++) {
+
+                if (
+                    userAnswers[i] !== undefined &&
+                    candidate.answers[i] !== undefined
+                ) {
+
+                    total +=
+                        (1 - Math.abs(
+                            userAnswers[i] - candidate.answers[i]
+                        ) / 4) * 100;
+
+                    count++;
+                }
+            }
+
+            const score = count > 0 ? total / count : 0;
+
+            return {
+                name: candidate.name,
+                score: score
+            };
+
+        });
+
+        results.sort(function(a, b) {
+            return b.score - a.score;
+        });
+
+        let html = "<ol>";
+
+        results.forEach(function(result) {
+
+            html += `
+                <li>
+                    <strong>${result.name}</strong>:
+                    ${result.score.toFixed(2)}%
+                </li>
+            `;
+
+        });
+
+        html += "</ol>";
+
+        container.innerHTML = html;
+
+    });
+
+}
+const presidentialAnalysisButton =
+    document.getElementById("presidential-analysis-btn");
+
+const presidentialAnalysisBackButton =
+    document.getElementById("back-from-presidential-analysis-btn");
+
+
+if (presidentialAnalysisButton) {
+
+    presidentialAnalysisButton.addEventListener("click", function() {
+
+        showPresidentialAnalysis();
+
+        showScreen(
+            document.getElementById("presidential-analysis-screen")
+        );
+
+    });
+
+}
+
+
+if (presidentialAnalysisBackButton) {
+
+    presidentialAnalysisBackButton.addEventListener("click", function() {
+
+        showScreen(
+            document.getElementById("result-screen")
+        );
+
+    });
+
+}

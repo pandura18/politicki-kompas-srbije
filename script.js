@@ -2044,3 +2044,23 @@ if (presidentialAnalysisBackButton) {
     });
 
 }
+// OTVARANJE PREDSEDNIČKOG GRAFIKONA
+
+const presidentialGraphButton =
+    document.getElementById("presidential-graph-btn");
+
+const presidentialGraphBackButton =
+    document.getElementById("back-from-presidential-graph-btn");
+
+
+if (presidentialGraphButton) {
+
+    presidentialGraphButton.addEventListener("click", function() {
+
+        showScreen(
+            document.getElementById("presidential-graph-screen")
+        );
+
+    });
+
+}

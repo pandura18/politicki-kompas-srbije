@@ -1627,7 +1627,15 @@ if (typeof drawEUCharts === "function") {
 }
 
     }
+// PREDSEDNIČKI GRAFIKON
 
+if (pageId === "presidential-graph-screen") {
+
+    if (typeof drawPresidentialCharts === "function") {
+        drawPresidentialCharts();
+    }
+
+}
 }
 
 

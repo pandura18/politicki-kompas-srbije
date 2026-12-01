@@ -1824,7 +1824,30 @@ function drawPresidentialCharts() {
         ctx.strokeStyle = "#999";
         ctx.lineWidth = 2;
         ctx.stroke();
+// Oznake skale od -10 do +10
 
+[-10, -5, 0, 5, 10].forEach(function(value) {
+
+    const x = startX + graphWidth * (value + 10) / 20;
+
+    ctx.beginPath();
+    ctx.moveTo(x, lineY - 6);
+    ctx.lineTo(x, lineY + 6);
+    ctx.strokeStyle = "#888";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#555";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        value > 0 ? "+" + value : value,
+        x,
+        lineY + 25
+    );
+
+});
         // Sve tačke na istoj liniji
 
         const points = [];

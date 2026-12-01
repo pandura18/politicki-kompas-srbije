@@ -1688,3 +1688,283 @@ function createLegend2D() {
     );
 
 }
+// ============================================================
+// PREDSEDNIČKI IZBORI – ČETIRI HORIZONTALNA GRAFIKONA
+// ============================================================
+
+function drawPresidentialCharts() {
+
+    if (
+        typeof presidentialCandidates === "undefined" ||
+        typeof userAnswers === "undefined"
+    ) {
+        console.error("Nedostaju podaci za predsednički grafikon.");
+        return;
+    }
+
+    // Svako pitanje je označeno stranom ka kojoj vodi:
+    // "left" = levo, "right" = desno
+
+    const categories = [
+
+        {
+            canvas: "presidential-powers-chart",
+            questions: [
+                { index: 0, side: "right" },
+                { index: 1, side: "right" },
+                { index: 2, side: "left" },
+                { index: 3, side: "left" },
+                { index: 4, side: "right" },
+                { index: 5, side: "right" },
+                { index: 6, side: "right" },
+                { index: 7, side: "right" }
+            ]
+        },
+
+        {
+            canvas: "presidential-diplomacy-chart",
+            questions: [
+                { index: 8, side: "left" },
+                { index: 9, side: "left" },
+                { index: 10, side: "left" }
+            ]
+        },
+
+        {
+            canvas: "presidential-social-chart",
+            questions: [
+                { index: 11, side: "right" },
+                { index: 12, side: "left" }
+            ]
+        },
+
+        {
+            canvas: "presidential-economic-chart",
+            questions: [
+                { index: 13, side: "right" },
+                { index: 14, side: "left" }
+            ]
+        }
+
+    ];
+
+
+    // Izračunavanje pozicije od 0 do 100
+
+    function calculatePosition(answers, questions) {
+
+        let total = 0;
+        let count = 0;
+
+        questions.forEach(function(question) {
+
+            const answer = answers[question.index];
+
+            if (
+                answer === undefined ||
+                answer === null ||
+                answer < 1 ||
+                answer > 5
+            ) {
+                return;
+            }
+
+            let value = ((answer - 1) / 4) * 100;
+
+            if (question.side === "left") {
+                value = 100 - value;
+            }
+
+            total += value;
+            count++;
+
+        });
+
+        return count > 0 ? total / count : null;
+
+    }
+
+
+    // Boje kandidata
+
+    const colors = [
+        "#e53935",
+        "#1e88e5",
+        "#43a047",
+        "#8e24aa",
+        "#fb8c00",
+        "#00897b",
+        "#6d4c41",
+        "#3949ab",
+        "#d81b60",
+        "#546e7a"
+    ];
+
+
+    // Prikaz svakog grafikona
+
+    categories.forEach(function(category) {
+
+        const canvas = document.getElementById(category.canvas);
+
+        if (!canvas) {
+            return;
+        }
+
+        const ctx = canvas.getContext("2d");
+
+        const width = Math.max(
+            320,
+            Math.round(canvas.getBoundingClientRect().width || 800)
+        );
+
+        const rows = presidentialCandidates.length + 1;
+        const rowHeight = 32;
+        const height = 55 + rows * rowHeight;
+
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.height = height + "px";
+
+        const startX = Math.min(155, width * 0.38);
+        const endX = width - 20;
+        const graphWidth = endX - startX;
+
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.font = "12px Arial";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#666";
+
+
+        // Horizontalna skala 0–100
+
+        ctx.beginPath();
+        ctx.strokeStyle = "#888";
+        ctx.lineWidth = 2;
+
+        ctx.moveTo(startX, 30);
+        ctx.lineTo(endX, 30);
+        ctx.stroke();
+
+
+        [0, 25, 50, 75, 100].forEach(function(value) {
+
+            const x = startX + graphWidth * value / 100;
+
+            ctx.beginPath();
+            ctx.strokeStyle = "#999";
+            ctx.lineWidth = 1;
+
+            ctx.moveTo(x, 25);
+            ctx.lineTo(x, 36);
+            ctx.stroke();
+
+            ctx.fillStyle = "#666";
+            ctx.fillText(value, x, 17);
+
+        });
+
+
+        // Podaci ispitanika i kandidata
+
+        const participants = [
+
+            {
+                name: "Tvoj rezultat",
+                answers: userAnswers,
+                color: "#000000",
+                isUser: true
+            }
+
+        ];
+
+        presidentialCandidates.forEach(function(candidate, index) {
+
+            participants.push({
+
+                name: candidate.name,
+                answers: candidate.answers,
+                color: colors[index % colors.length],
+                isUser: false
+
+            });
+
+        });
+
+
+        participants.forEach(function(person, index) {
+
+            const position = calculatePosition(
+                person.answers,
+                category.questions
+            );
+
+            const y = 55 + index * rowHeight;
+
+            // Ime ispitanika ili kandidata
+
+            ctx.textAlign = "left";
+            ctx.font = person.isUser
+                ? "bold 12px Arial"
+                : "12px Arial";
+
+            ctx.fillStyle = person.isUser
+                ? "#000000"
+                : "#555555";
+
+            ctx.fillText(
+                person.name,
+                8,
+                y + 4,
+                startX - 16
+            );
+
+
+            if (position === null) {
+                return;
+            }
+
+            // Položaj na horizontalnoj skali
+
+            const x = startX + graphWidth * position / 100;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                person.isUser ? 7 : 6,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = person.color;
+            ctx.fill();
+
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+        });
+
+    });
+
+
+    // Objašnjenje grafikona
+
+    const legend = document.getElementById(
+        "presidential-graph-legend"
+    );
+
+    if (legend) {
+
+        legend.innerHTML =
+            "<p><strong>Kako čitati grafikone:</strong></p>" +
+            "<p>Vrednost 0 označava krajnju levu, a 100 krajnju desnu " +
+            "poziciju na svakoj skali. Tačke prikazuju prosečnu " +
+            "poziciju na osnovu odgovora na pripadajuća pitanja.</p>";
+
+    }
+
+}

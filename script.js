@@ -1052,6 +1052,18 @@ if (presidentialAnalysisButton) {
     }
 
 }
+    const presidentialGraphButton =
+    document.getElementById("presidential-graph-btn");
+
+if (presidentialGraphButton) {
+
+    if (currentElection === "presidential") {
+        presidentialGraphButton.classList.remove("hidden");
+    } else {
+        presidentialGraphButton.classList.add("hidden");
+    }
+
+}
  // =============================================
     // POSEBAN PRIKAZ PREDSEDNIČKIH IZBORA
     // =============================================

@@ -28,12 +28,6 @@ const presidentialCandidates = [
         ]
     },
 
-        {
-        name: "Nemanja Šarović",
-        answers: [
-            2, 5, 5, 4, 5, 5, 4, 5, 1, 1, 1, 5, 3, 2, 2
-        ]
-    },
             {
         name: "Dušan Komazec",
         answers: [

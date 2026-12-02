@@ -34,4 +34,35 @@ const presidentialCandidates = [
             2, 5, 5, 4, 5, 5, 4, 5, 1, 1, 1, 5, 3, 2, 2
         ]
     },
+            {
+        name: "Dušan Komazec",
+        answers: [
+            4, 4, 3, 3, 5, 4, 5, 4, 1, 1, 1, 5, 4, 2, 3
+        ]
+    },
+
+             {
+        name: "Ivica Dačić",
+        answers: [
+            5, 5, 2, 1, 4, 3, 4, 4, 3, 2, 3, 5, 3, 3, 4
+        ]
+    },
+                 {
+        name: "Milica Popadić",
+        answers: [
+            3, 4, 4, 4, 4, 4, 4, 5, 3, 3, 3, 5, 3, 3, 3
+        ]
+    },
+                     {
+        name: "Zorana Mihajlović",
+        answers: [
+            3, 3, 5, 5, 5, 5, 4, 4, 5, 5, 5, 3, 5, 4, 5
+        ]
+    },
+                         {
+        name: "Borislav Antonijević",
+        answers: [
+            4, 4, 2, 2, 5, 4, 5, 5, 2, 1, 1, 5, 2, 3, 3
+        ]
+    },
 ];

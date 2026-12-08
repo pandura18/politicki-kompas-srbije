@@ -13,7 +13,12 @@ const presidentialCandidates = [
             4, 4, 4, 3, 3, 5, 4, 5, 5, 4, 4, 5, 4, 5, 5
         ]
     },
-
+             {
+        name: "Branimir Nestorović",
+        answers: [
+            5, 5, 2, 1, 4, 3, 3, 1, 1, 1, 5, 2, 5, 2, 3
+        ]
+    },
              {
         name: "Ivica Dačić",
         answers: [

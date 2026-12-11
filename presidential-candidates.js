@@ -19,10 +19,4 @@ const presidentialCandidates = [
             5, 5, 2, 1, 4, 3, 4, 4, 3, 2, 3, 5, 3, 3, 4
         ]
     },
-                     {
-        name: "Zorana Mihajlović",
-        answers: [
-            3, 3, 5, 5, 5, 5, 4, 4, 5, 5, 5, 3, 5, 4, 5
-        ]
-    },
 ];
